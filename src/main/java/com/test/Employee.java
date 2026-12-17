@@ -32,6 +32,7 @@ public class Employee extends Person {
 
 	}
 	public void UpdateEmployeeData() {
+		
 		System.out.println("Enter employee Id which you want to update ");
 		setId(sc.nextInt());
 		System.out.println("Enter your updated name");
