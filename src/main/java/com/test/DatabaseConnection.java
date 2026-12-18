@@ -6,7 +6,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Scanner;
 
 public class DatabaseConnection {
 
@@ -60,7 +59,8 @@ public class DatabaseConnection {
 			int row = ps.executeUpdate();
 			if (row > 0)
 				System.out.println(" Employee data added successfully");
-
+			if(row<0)
+				System.out.println("Employee data not added successfully");
 		} catch (SQLException e) {
 			System.out.println(e);
 		} finally {
@@ -119,6 +119,7 @@ public class DatabaseConnection {
 			openConnection();
 			PreparedStatement ps = connection.prepareStatement(s);
 			int row = ps.executeUpdate();
+			if(row>0)
 			System.out.println("Employee Deleted..!!");
 		} catch (SQLException e) {
 			System.out.println(e);
